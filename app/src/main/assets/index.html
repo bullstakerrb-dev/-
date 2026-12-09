@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание 25КП4</title>
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--tx:#14151a;--dim:#6b6e7c;--line:#0000001a;--yel:#8f6d00;--org:#c76a00;--grn:#1e8e3e;--cy:#0a7ea4;--acc:#e8eaf2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d14;--card:#171a26;--tx:#f2f2f7;--dim:#9a9db0;--line:#ffffff1f;--yel:#ffd60a;--org:#ff9f0a;--grn:#30d158;--cy:#64d2ff;--acc:#252a3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d14;--card:#171a26;--tx:#f2f2f7;--dim:#9a9db0;--line:#ffffff1f;--yel:#ffd60a;--org:#ff9f0a;--grn:#30d158;--cy:#64d2ff;--acc:#252a3b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top h1{font-size:17px;margin:0}.top small{color:var(--dim);display:block;font-weight:400;font-size:12px}
+.btn{background:var(--acc);color:var(--tx);border:0;border-radius:10px;padding:8px 12px;font:600 13px system-ui,sans-serif;text-decoration:none}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.cap{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim);margin-bottom:6px}.cy{color:var(--cy);font-size:14px}
+.it{margin-bottom:8px}.nm{font-size:17px;font-weight:700}.rm{color:var(--yel);font-weight:600;margin-top:2px}.tc{color:var(--dim);font-size:13px}
+.tmr{display:flex;align-items:baseline;gap:8px;margin-top:6px}.tmr b{font:700 34px ui-monospace,Menlo,monospace}.tmr span{color:var(--dim);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:3px}
+.big{font-size:30px;font-weight:800;color:var(--cy)}
+.row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row .t{color:var(--dim);font:500 13px ui-monospace,Menlo,monospace;width:42px}.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.row .n{flex:1;font-weight:600}.row .n small{display:block;color:var(--dim);font-weight:400;font-size:12px}.row .r{color:var(--yel);font-weight:600;font-size:13px}
+.dim{opacity:.45}.h{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim);margin:4px 0}.h.hl{color:var(--cy)}
+.seg{display:flex;gap:8px;margin-bottom:12px}.seg button{flex:1}.seg .on{background:var(--cy);color:#fff}
+.day{font-weight:700;margin-bottom:4px}.day.now{color:var(--cy)}
+.set{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:13px;margin-top:6px}
+select{background:var(--acc);color:var(--tx);border:0;border-radius:8px;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const N={PE:"Физическая культура",OAIP:"Основы алгоритмизации и программирования",BZD:"Безопасность жизнедеятельности",IT:"Информационные технологии в профессиональной деятельности",ENG:"Иностранный язык в профессиональной деятельности",HIST:"История России",ARCH:"Архитектура аппаратных средств",INFO:"Основы работы с информацией",NET:"Компьютерные сети"};
+const SH={PE:"Физкультура",OAIP:"ОАиП",BZD:"БЖД",IT:"ИТ в ПД",ENG:"Ин. язык",HIST:"История России",ARCH:"Архитектура АС",INFO:"Раб. с информ.",NET:"Комп. сети"};
+const P="Практика",Lc="Лекция",Lb="Лабораторная работа";
+// [время, предмет, тип, преподаватель, аудитория, неделя, подгруппа]
+const S={
+1:[["13:45","PE","","Шерхалина Ю.Б.","7б ПГУ"],["15:35","OAIP",P,"Мишин А.В.","9-506"],["17:25","OAIP",Lc,"Фролова Ж.Е.","16-23"]],
+2:[["08:00","BZD",P,"Лучшева К.А.","16-31",2],["09:50","IT",Lc,"Писарева М.С.","16-23"],["11:40","OAIP",Lb,"Мишин А.В.","9-506",0,1],["11:40","ENG",P,"Юрасова О.Н.","8-807а",0,2]],
+3:[["09:50","IT",P,"Писарева М.С.","9-508"],["11:40","BZD",P,"Лучшева К.А.","9-401"],["13:45","HIST",P,"Фурсов Ю.Л.","9-412"]],
+4:[["09:50","ARCH",Lc,"Вергазов Р.М.","9-402"],["11:40","INFO",P,"Пудовкина О.Н.","9-508"],["13:45","IT",Lb,"Писарева М.С.","9-505",1,1],["13:45","NET",Lb,"Степочкин А.С.","13-27",2,1],["13:45","NET",Lb,"Степочкин А.С.","13-17",1,2],["13:45","IT",Lb,"Писарева М.С.","9-505",2,2]],
+5:[["11:40","ARCH",P,"Вергазов Р.М.","7а-212"],["13:45","BZD",Lc,"Лучшева К.А.","16-31"],["15:35","HIST",Lc,"Фурсов Ю.Л.","16-23"]],
+6:[["11:40","INFO",Lc,"Пудовкина О.Н.","7б-204"],["13:45","ENG",P,"Гуляева Т.П.","12-339",0,1],["13:45","OAIP",Lb,"Мишин А.В.","9-506",0,2],["15:35","NET",P,"Степочкин А.С.","7а-108",1],["17:25","NET",Lc,"Степочкин А.С.","7а-425",2]]};
+const STARTS=["08:00","09:50","11:40","13:45","15:35","17:25"],LESSON=90;
+const DF=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"],DS=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const MO=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const pad=n=>String(n).padStart(2,"0"),fm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+const at=(d,t)=>{const[h,m]=t.split(":");return new Date(d.getFullYear(),d.getMonth(),d.getDate(),+h,+m)};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let sg=+ld("sg",0),sw=ld("sw","0")==="1",vw=0,st=null,T=null;
+
+function wk(d){const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,7,31))/864e5);
+  const w=((Math.floor(n/7)%2)+2)%2===0?1:2;return sw?3-w:w}
+function items(dow,w){return(S[dow]||[]).map(r=>({t:r[0],k:r[1],ty:r[2],te:r[3],ro:r[4],wk:r[5]||0,sg:r[6]||0}))
+  .filter(l=>(!l.wk||l.wk===w)&&(!l.sg||!sg||l.sg===sg)).sort((a,b)=>a.t.localeCompare(b.t)||a.sg-b.sg)}
+function slots(d){const out=[];for(const l of items(d.getDay(),wk(d))){let s=out.find(x=>x.t===l.t);
+  if(!s){const a=at(d,l.t);s={t:l.t,s:a,e:new Date(+a+LESSON*6e4),it:[]};out.push(s)}s.it.push(l)}return out}
+const flat=a=>a.flatMap(s=>s.it);
+function nextDay(now){for(let i=1;i<=7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),sl=slots(d);
+  if(sl.length)return{off:i,d,sl}}return null}
+function state(now){const td=slots(now),nd=nextDay(now),c=td.find(x=>now>=x.s&&now<x.e);
+  if(c)return{m:"l",sl:c,rest:flat(td.slice(td.indexOf(c)+1)),nd,rf:c.e};
+  const n=td.find(x=>x.s>now);
+  if(n){const i=td.indexOf(n),p=i?td[i-1]:null;
+    return{m:"b",sl:n,lb:!p?"До пар":n.s-p.e>45*6e4?"Окно":"Перемена",from:p&&p.e,rest:flat(td.slice(i+1)),nd,rf:n.s}}
+  return{m:"d",msg:td.length?"Пары закончились":"Сегодня пар нет",nd,rf:new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1)}}
+
+const mk=l=>(l.sg?(l.sg===1?"🟦":"🟥"):"")+(l.wk?(l.wk===1?"🟪":"🟫"):"");
+const tag=l=>l.ty===Lc?"🟧 Лекция":"🟩 "+(l.ty||"Занятие");
+const pl=r=>{const m=r.match(/^(\d+[а-яa-z]?)-(.+)$/i);return m?"Корпус "+m[1]+" · ауд. "+m[2]:r};
+const col=l=>l.ty===Lc?"--org":"--grn";
+const item=l=>`<div class="it"><div class="nm">${mk(l)} ${N[l.k]}</div><div class="rm">🟨 ${pl(l.ro)}</div><div class="tc">${tag(l)} · ${l.te}</div></div>`;
+const row=(l,dim,tc)=>`<div class="row${dim?" dim":""}"><span class="t">${l.t}</span><i class="dot" style="background:var(${col(l)})"></i><span class="n">${mk(l)} ${SH[l.k]}${tc?`<small>${l.te}</small>`:""}</span><span class="r">${l.ro}</span></div>`;
+const plu=n=>n===1?"пара":n<5?"пары":"пар";
+const dtitle=nd=>nd.off===1?"ЗАВТРА · "+DS[nd.d.getDay()]:DF[nd.d.getDay()].toUpperCase();
+function tf(ms){ms=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;
+  return(h?h+":"+pad(m):pad(m))+":"+pad(s)}
+
+function todayView(){const now=new Date();st=state(now);T=null;let h="";
+  if(st.m==="l"||st.m==="b"){const sl=st.sl,num=STARTS.indexOf(sl.t)+1;
+    if(st.m==="l"){T={to:sl.e,from:sl.s,c:col(sl.it[0])};
+      h+=`<section class="card"><div class="cap">${num} ПАРА · ${fm(sl.s)}–${fm(sl.e)}</div>${sl.it.map(item).join("")}<div class="tmr"><b id="tm"></b><span>до звонка</span></div><div class="bar"><i id="bf"></i></div></section>`;
+    }else{T={to:sl.s,from:st.from,c:"--cy"};
+      h+=`<section class="card"><div class="cap cy">${st.lb.toUpperCase()}</div><div class="tmr"><b id="tm"></b><span>${st.lb==="До пар"?"до первой пары":"до пары"}</span></div>${st.from?'<div class="bar"><i id="bf"></i></div>':""}<div class="cap" style="margin-top:12px">ДАЛЬШЕ · ${num} ПАРА · ${fm(sl.s)}</div>${sl.it.map(item).join("")}</section>`}
+    h+=`<section class="card"><div class="h">ДАЛЬШЕ СЕГОДНЯ</div>${st.rest.length?st.rest.map(l=>row(l,0,1)).join(""):'<div class="tc">Больше пар нет</div>'}`;
+    if(st.nd)h+=`<div class="h" style="margin-top:10px;opacity:.55">${dtitle(st.nd)}</div>`+flat(st.nd.sl).map(l=>row(l,1,0)).join("");
+    h+="</section>";
+  }else{const nd=st.nd;h+=`<section class="card"><div class="cap">${st.msg.toUpperCase()}</div>`;
+    if(nd){const f=nd.sl[0],l=nd.sl[nd.sl.length-1];
+      h+=`<div class="big">${nd.off===1?"Завтра":DF[nd.d.getDay()]}</div><div style="font-weight:600">${nd.off===1?DF[nd.d.getDay()]+", ":""}${nd.d.getDate()} ${MO[nd.d.getMonth()]}</div><div class="tc">${nd.sl.length} ${plu(nd.sl.length)} · ${fm(f.s)}–${fm(l.e)}</div></section><section class="card"><div class="h hl">${dtitle(nd)}</div>${flat(nd.sl).map(x=>row(x,0,1)).join("")}</section>`;
+    }else h+="</section>"}
+  return h}
+
+function weekView(){const cw=wk(new Date()),td=new Date().getDay();if(!vw)vw=cw;
+  let h=`<div class="seg">${[1,2].map(w=>`<button class="btn${vw===w?" on":""}" onclick="vw=${w};draw()">${w} неделя${cw===w?" · сейчас":""}</button>`).join("")}</div>`;
+  for(const d of[1,2,3,4,5,6]){const it=items(d,vw),now=d===td&&vw===cw;
+    h+=`<section class="card"><div class="day${now?" now":""}">${DF[d]}${now?" · сегодня":""}</div>`+(it.length?it.map(l=>`<div class="row"><span class="t">${l.t}</span><i class="dot" style="background:var(${col(l)})"></i><span class="n">${mk(l)} ${N[l.k]}<small>🟨 ${l.ro} · ${l.te} · ${l.ty||"Занятие"}</small></span></div>`).join(""):'<div class="tc">Пар нет</div>')+"</section>"}
+  return h}
+
+function draw(){const w=location.hash==="#week",now=new Date();
+  document.getElementById("app").innerHTML=`<div class="top"><h1>Расписание 25КП4<small>${DF[now.getDay()]}, ${now.getDate()} ${MO[now.getMonth()]} · ${wk(now)} неделя</small></h1><a class="btn" href="${w?"#today":"#week"}">${w?"← Сегодня":"📅 Неделя"}</a></div>`+(w?weekView():todayView())+
+  `<div class="set"><label>Подгруппа <select onchange="sg=+this.value;sv('sg',sg);draw()">${[[0,"Обе"],[1,"1"],[2,"2"]].map(o=>`<option value="${o[0]}"${sg===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label><label><input type="checkbox" ${sw?"checked":""} onchange="sw=this.checked;sv('sw',sw?1:0);vw=0;draw()"> поменять недели местами</label></div>`;
+  tick()}
+function tick(){if(location.hash==="#week")return;const now=new Date();if(st&&now>=st.rf){draw();return}
+  if(!T)return;const tm=document.getElementById("tm");if(tm)tm.textContent=tf(T.to-now);
+  const bf=document.getElementById("bf");if(bf&&T.from){bf.style.width=Math.min(100,Math.max(0,(now-T.from)/(T.to-T.from)*100))+"%";bf.style.background=`var(${T.c})`}}
+addEventListener("hashchange",draw);document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+setInterval(tick,1000);draw();
+</script>
+</body>
+</html>
